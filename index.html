@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kode Lengkap! Kuis Pemrograman Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --panel:#111a2e; --panel2:#16223b; --line:#25324d;
+  --txt:#e6edf7; --mut:#8a9bb8; --acc:#38bdf8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#16305a55,transparent),var(--bg)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.screen[hidden]{display:none}
+h1,h2,h3{margin:0}
+.btn{background:var(--acc);color:#06263a;border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:15px;transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.ok{background:var(--ok);color:#052e14}
+.btn.warn{background:var(--warn);color:#3b2400}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mut{color:var(--mut)}
+
+/* start */
+.hero{max-width:560px;margin:7vh auto 0;text-align:center}
+.hero .logo{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--acc);background:#0f2744;border:1px solid #1d4468;display:inline-block;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin:18px 0 8px;letter-spacing:-.02em}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);margin:0 0 24px;line-height:1.55}
+.hero input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:17px;font-family:inherit;text-align:center;outline:none;margin-bottom:12px}
+.hero input:focus{border-color:var(--acc)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;text-align:left}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--mut);line-height:1.45}
+.rules b{display:block;color:var(--txt);font-size:14px;margin-bottom:2px}
+@media(max-width:560px){.rules{grid-template-columns:1fr}}
+
+/* map */
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#06263a;font-weight:800;display:grid;place-items:center;font-size:20px}
+.who b{font-size:18px;display:block}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lv{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--txt);transition:transform .12s,border-color .15s;overflow:hidden}
+.lv:hover:not(:disabled){transform:translateY(-3px);border-color:var(--c)}
+.lv::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.lv .tag{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px;padding:3px 8px;display:inline-block}
+.lv h3{font-size:19px;margin:10px 0 4px}
+.lv p{margin:0 0 12px;color:var(--mut);font-size:13.5px;line-height:1.45;min-height:40px}
+.lv .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.stars{letter-spacing:2px;color:#fbbf24;font-size:18px}
+.stars .off{color:#33425f}
+.lv:disabled{opacity:.5;cursor:not-allowed}
+.lock{position:absolute;right:14px;top:16px;font-size:18px}
+.teacher{margin-top:14px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.board{margin-top:26px}
+.board table{width:100%;border-collapse:collapse;font-size:14.5px}
+.board th,.board td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.board th{color:var(--mut);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.board tr.me td{background:#0f2744;color:#bde6ff}
+.board td.num{width:44px;color:var(--mut)}
+
+/* game */
+.gbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gbar .grow{flex:1}
+.hearts{font-size:22px;letter-spacing:2px;color:#f43f5e}
+.hearts .off{color:#33425f}
+.dots{display:flex;gap:6px;margin:0 0 12px}
+.dots i{height:8px;flex:1;border-radius:999px;background:var(--line)}
+.dots i.done{background:var(--ok)} .dots i.cur{background:var(--acc)}
+.gl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.gl{grid-template-columns:1fr}}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qh h2{font-size:21px}
+.qno{font-size:12.5px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.intro{color:var(--mut);font-size:14.5px;line-height:1.5;margin:6px 0 14px}
+.editor{background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.85}
+.ln{display:flex;min-height:1.85em;min-width:max-content}
+.ln .no{width:42px;flex:none;text-align:right;padding-right:14px;color:#3d4d6b;user-select:none}
+.ln .tx{white-space:pre;color:#dbe6f5;padding-right:16px}
+.ln .cm{color:#6b7f9e;font-style:italic}
+input.blank{box-sizing:content-box;font-family:var(--mono);font-size:14px;color:#fde68a;background:#112a4a;border:0;border-bottom:2px dashed var(--acc);border-radius:4px;padding:0 4px;margin:0 1px;outline:none;text-align:center;height:1.55em;vertical-align:baseline}
+input.blank:focus{background:#16386a;border-bottom-style:solid}
+input.blank.ok{color:#86efac;background:#0e3a22;border-bottom:2px solid var(--ok)}
+input.blank.bad{color:#fecaca;background:#4a1620;border-bottom:2px solid var(--bad);animation:shake .35s}
+input.blank.hint{box-shadow:0 0 0 2px #f59e0b66}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.fb{margin-top:12px;min-height:22px;font-size:14.5px;line-height:1.5}
+.fb.good{color:#86efac} .fb.err{color:#fca5a5} .fb.tip{color:#fcd34d}
+.fb .bk{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+.prev{overflow:hidden;padding:0}
+.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#33425f}
+.chrome span{margin-left:8px;flex:1;background:#0b1220;border-radius:999px;padding:3px 12px;font-size:12px;color:var(--mut);font-family:var(--mono)}
+.pv{height:340px;background:#fff;position:relative}
+.pv iframe{width:100%;height:100%;border:0;background:#fff}
+.pv .lockmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#101a30,#101a30 12px,#0e1729 12px,#0e1729 24px);color:var(--mut);padding:20px;font-size:14.5px;line-height:1.5}
+.pv .lockmsg b{display:block;font-size:34px;margin-bottom:6px}
+.pnote{padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);min-height:40px}
+
+.overlay{position:fixed;inset:0;background:#030712cc;display:grid;place-items:center;z-index:20;padding:16px}
+.overlay[hidden]{display:none}
+.modal{max-width:420px;width:100%;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.modal h2{font-size:26px;margin:6px 0}
+.modal p{color:var(--mut);line-height:1.5}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.big{font-size:54px;line-height:1}
+
+/* level end & card */
+.center{max-width:560px;margin:5vh auto 0;text-align:center}
+.center .stars{font-size:46px;letter-spacing:6px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px}
+.stat small{color:var(--mut)}
+.rc{max-width:560px;margin:4vh auto 0}
+.rc .head{text-align:center;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.rc .head .big{margin-bottom:6px}
+.rc .nm{font-size:28px;font-weight:800}
+.rc .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rc .row:last-of-type{border-bottom:0}
+.rc textarea{width:100%;margin-top:12px;background:#080e1b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--mono);font-size:13px;resize:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;border:1px solid var(--line);padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-weight:700;z-index:30;font-size:14px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- LAYAR: MULAI -->
+<section class="screen" id="s-start">
+  <div class="hero">
+    <span class="logo">&lt;/&gt; Pemrograman Web</span>
+    <h1>Kode <span>Lengkap!</span></h1>
+    <p>Isi bagian kode yang kosong dengan benar. Kalau semua tepat, kodenya hidup dan hasilnya langsung tampil di browser.</p>
+    <input id="nameIn" maxlength="30" placeholder="Ketik namamu" autocomplete="off">
+    <button class="btn" id="startBtn" style="width:100%;padding:14px;font-size:17px">Mulai Main ▶</button>
+    <div class="rules">
+      <div><b>♥ 5 nyawa</b>Jawaban salah mengurangi 1 nyawa. Nyawa habis, level diulang.</div>
+      <div><b>⚡ Cepat &amp; bersih</b>Bonus skor kalau cepat dan tidak ada salah.</div>
+      <div><b>💡 Petunjuk</b>Boleh dipakai, tapi mengurangi skor.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR: PETA LEVEL -->
+<section class="screen" id="s-map" hidden>
+  <div class="top">
+    <div class="who"><div class="avatar" id="avatar">A</div><div><b id="whoName">-</b><span class="mut" id="whoSub">-</span></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="pill" id="totalPill">0 poin</span>
+      <button class="btn ghost" id="cardBtn">🏅 Kartu Hasil</button>
+      <button class="btn ghost" id="renameBtn">Ganti nama</button>
+    </div>
+  </div>
+  <div class="levels" id="levels"></div>
+  <label class="teacher"><input type="checkbox" id="unlockAll"> Mode guru: buka semua level</label>
+  <div class="card board">
+    <h3 style="margin-bottom:10px">🏆 Papan Peringkat <span class="mut" style="font-size:13px;font-weight:600">(hanya di laptop ini)</span></h3>
+    <table><thead><tr><th>#</th><th>Nama</th><th>Bintang</th><th>Skor</th></tr></thead><tbody id="boardBody"></tbody></table>
+  </div>
+</section>
+
+<!-- LAYAR: GAME -->
+<section class="screen" id="s-game" hidden>
+  <div class="gbar">
+    <button class="btn ghost" id="backBtn">← Peta</button>
+    <b id="gLevel" style="font-size:18px">-</b>
+    <span class="grow"></span>
+    <span class="hearts" id="hearts"></span>
+    <span class="pill" id="gScore">0 poin</span>
+    <span class="pill" id="gTimer">00:00</span>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="gl">
+    <div class="card">
+      <div class="qh"><div><div class="qno" id="qno">Soal 1/4</div><h2 id="qtitle">-</h2></div></div>
+      <p class="intro" id="qintro"></p>
+      <div class="editor" id="editor"></div>
+      <div class="actions">
+        <button class="btn" id="checkBtn">✔ Periksa</button>
+        <button class="btn warn" id="hintBtn">💡 Petunjuk (−3)</button>
+        <button class="btn ok" id="nextBtn" hidden>Lanjut ▶</button>
+        <span class="mut" style="font-size:13px">Tekan <b>Enter</b> di kotak untuk memeriksa. <b>Tab</b> pindah kotak.</span>
+      </div>
+      <div class="fb" id="fb"></div>
+    </div>
+    <div class="card prev">
+      <div class="chrome"><i></i><i></i><i></i><span id="urlbar">localhost/hasil</span></div>
+      <div class="pv" id="pv"></div>
+      <div class="pnote" id="pnote">Hasil kode muncul di sini.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR: HASIL LEVEL -->
+<section class="screen" id="s-end" hidden>
+  <div class="center card">
+    <div class="big" id="endEmoji">🎉</div>
+    <h2 id="endTitle" style="font-size:30px;margin-top:8px">Level selesai!</h2>
+    <div class="stars" id="endStars"></div>
+    <div class="stats">
+      <div class="stat"><b id="endScore">0</b><small>poin level</small></div>
+      <div class="stat"><b id="endHearts">0</b><small>nyawa tersisa</small></div>
+      <div class="stat"><b id="endTotal">0</b><small>total poin</small></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn ghost" id="endRetry">↻ Ulangi level</button>
+      <button class="btn ghost" id="endMap">Peta level</button>
+      <button class="btn" id="endNext">Level berikutnya ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- LAYAR: KARTU HASIL -->
+<section class="screen" id="s-card" hidden>
+  <div class="rc card">
+    <div class="head">
+      <div class="big">🏅</div>
+      <div class="nm" id="rcName">-</div>
+      <div class="mut" id="rcDate">-</div>
+      <div class="stars" id="rcStars" style="font-size:26px;margin-top:6px"></div>
+      <div style="font-size:32px;font-weight:800;margin-top:4px" id="rcTotal">0 poin</div>
+    </div>
+    <div id="rcRows"></div>
+    <textarea id="rcText" rows="3" readonly></textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" id="rcCopy">Salin ringkasan</button>
+      <button class="btn ghost" id="rcBack">← Kembali ke peta</button>
+    </div>
+    <p class="mut" style="font-size:13px;margin:12px 0 0">Tip: screenshot kartu ini atau salin ringkasannya, lalu kirim ke guru.</p>
+  </div>
+</section>
+
+</div>
+
+<!-- OVERLAY: NYAWA HABIS -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal">
+    <div class="big">💔</div>
+    <h2>Nyawa habis!</h2>
+    <p>Tenang, baca kodenya pelan-pelan lalu coba lagi. Skor level ini tidak dihitung.</p>
+    <div class="row">
+      <button class="btn ghost" id="ovMap">Ke peta</button>
+      <button class="btn" id="ovRetry">Coba lagi ↻</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   BANK SOAL  (guru bisa menambah / mengubah soal di bagian ini saja)
+   ---------------------------------------------------------------------
+   Setiap level: id, nama, tag, warna, desc, cs (true = huruf besar/kecil
+   dibedakan), hearts (jumlah nyawa), soal: [ ... ]
+   Setiap soal : judul, intro, code, jawab, output (opsional), catatan (opsional)
+
+   - Tulis kotak kosong di dalam code dengan {{1}}, {{2}}, {{3}} ... (berurutan)
+   - jawab = daftar jawaban per kotak. Tiap kotak boleh punya beberapa jawaban
+     yang diterima, contoh: ["echo","print"]. Jawaban PERTAMA dipakai untuk
+     menyusun kode final.
+   - Tanpa "output": kode yang sudah lengkap dijalankan sebagai halaman HTML
+     (cocok untuk soal HTML / CSS / JavaScript).
+   - Dengan "output": isi output ditampilkan sebagai hasil di browser
+     (cocok untuk PHP, karena PHP tidak bisa dijalankan di browser siswa).
+   - Penutup tag script di dalam code ditulis dengan garis miring diawali
+     backslash (lihat contoh di soal JavaScript), supaya tidak memutus halaman.
+   ===================================================================== */
+// ==DATA START==
+const LEVELS = [
+{
+  id:'html', nama:'HTML Dasar', tag:'<html>', warna:'#f97316', cs:false, hearts:5,
+  desc:'Struktur halaman, daftar, tabel, dan formulir.',
+  soal:[
+  { judul:'Kerangka Halaman',
+    intro:'Lengkapi struktur dasar dokumen HTML5. Bagian head berisi judul, bagian body berisi isi yang tampil.',
+    code:`<!DOCTYPE {{1}}>
+<html lang="id">
+<{{2}}>
+  <title>Halaman Saya</title>
+</head>
+<body>
+  <h1>Halo, Dunia!</h1>
+  <p>Ini halaman web pertamaku.</p>
+</{{3}}>
+</html>`,
+    jawab:[['html'],['head'],['body']] },
+  { judul:'Daftar dan Tautan',
+    intro:'Buat daftar tidak berurutan (bullet) dan sebuah tautan. Perhatikan tag penutupnya.',
+    code:`<h2>Menu Kantin</h2>
+<{{1}}>
+  <{{2}}>Nasi Goreng</li>
+  <li>Mie Ayam</li>
+  <li>Es Teh</li>
+</ul>
+<a {{3}}="#">Lihat semua menu</a>`,
+    jawab:[['ul'],['li'],['href']] },
+  { judul:'Membuat Tabel',
+    intro:'Tabel punya baris (row), sel judul (header), dan sel data. Lengkapi tag yang hilang.',
+    code:`<{{1}} border="1" cellpadding="8">
+  <tr>
+    <{{2}}>Nama</th>
+    <th>Kelas</th>
+  </tr>
+  <{{3}}>
+    <td>Ani</td>
+    <td>XI RPL C</td>
+  </tr>
+</table>`,
+    jawab:[['table'],['th'],['tr']] },
+  { judul:'Formulir',
+    intro:'Formulir mengirim data ke proses.php dengan metode post. Lengkapi tag dan atributnya.',
+    code:`<{{1}} action="proses.php" method="post">
+  <label for="nama">Nama:</label><br>
+  <input type="{{2}}" id="nama" name="nama"><br>
+  <input type="password" name="sandi" placeholder="Kata sandi"><br><br>
+  <button type="{{3}}">Kirim</button>
+</form>`,
+    jawab:[['form'],['text'],['submit']] }
+  ]
+},
+{
+  id:'css', nama:'CSS', tag:'{ css }', warna:'#38bdf8', cs:false, hearts:5,
+  desc:'Selector, box model, flexbox, dan efek hover.',
+  soal:[
+  { judul:'Selector dan Warna',
+    intro:'Ubah tampilan judul h1 menjadi biru, dan beri kotak garis tegas (bukan putus-putus).',
+    code:`<style>
+  {{1}} {
+    color: {{2}};
+    background-color: lightyellow;
+  }
+  .kotak {
+    border: 2px {{3}} black;
+    padding: 10px;
+  }
+</style>
+<h1>Judul Biru</h1>
+<div class="kotak">Kotak bergaris tegas</div>`,
+    jawab:[['h1'],['blue','#0000ff'],['solid']] },
+  { judul:'Box Model',
+    intro:'Atur jarak dalam, sudut membulat, dan perataan teks pada kartu. Ikuti petunjuk di komentar.',
+    code:`<style>
+  .kartu {
+    width: 200px;
+    {{1}}: 15px;          /* jarak isi ke tepi */
+    margin: 20px auto;
+    border-{{2}}: 12px;   /* sudut membulat */
+    background: #e0f2fe;
+    text-align: {{3}};    /* teks di tengah */
+  }
+</style>
+<div class="kartu">Kartu di tengah</div>`,
+    jawab:[['padding'],['radius'],['center']] },
+  { judul:'Flexbox',
+    intro:'Buat menu navigasi sejajar ke samping dengan flexbox. Ikuti petunjuk di komentar.',
+    code:`<style>
+  .menu {
+    display: {{1}};
+    justify-content: space-between;
+    align-items: {{2}};   /* rata tengah vertikal */
+    {{3}}: 10px;          /* jarak antar item */
+    background: #1e293b;
+    padding: 12px;
+  }
+  .menu a { color: white; }
+</style>
+<div class="menu">
+  <a>Beranda</a><a>Profil</a><a>Kontak</a>
+</div>`,
+    jawab:[['flex'],['center'],['gap']] },
+  { judul:'Efek Hover',
+    intro:'Tombol berubah warna dan kursor menjadi tangan saat disorot mouse. Coba arahkan kursor ke tombol di hasil!',
+    code:`<style>
+  button {
+    background: seagreen;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    transition: 0.3s;
+  }
+  button{{1}} {
+    background: {{2}};    /* berubah jadi oranye */
+    cursor: {{3}};        /* kursor tangan */
+  }
+</style>
+<button>Arahkan kursor ke sini</button>`,
+    jawab:[[':hover'],['orange'],['pointer']] }
+  ]
+},
+{
+  id:'js', nama:'JavaScript', tag:'JS', warna:'#facc15', cs:true, hearts:5,
+  desc:'Variabel, percabangan, perulangan, dan event.',
+  soal:[
+  { judul:'Variabel dan DOM',
+    intro:'Simpan data dalam variabel, lalu tampilkan ke elemen p lewat id-nya.',
+    code:`<p id="hasil"></p>
+<script>
+  {{1}} nama = "Budi";
+  let umur = 16;
+  document.{{2}}("hasil").{{3}} = nama + " berumur " + umur;
+<\/script>`,
+    jawab:[['let','var','const'],['getElementById'],['innerText','textContent','innerHTML']] },
+  { judul:'Percabangan',
+    intro:'Kalau nilai 75 ke atas statusnya Lulus, selain itu Remedial. Tampilkan statusnya.',
+    code:`<p id="hasil"></p>
+<script>
+  let nilai = 80;
+  let status;
+  {{1}} (nilai >= 75) {
+    status = "Lulus";
+  } {{2}} {
+    status = "Remedial";
+  }
+  document.getElementById("hasil").innerText = {{3}};
+<\/script>`,
+    jawab:[['if'],['else'],['status']] },
+  { judul:'Perulangan',
+    intro:'Tampilkan semua isi array buah sebagai daftar, satu per satu, memakai perulangan for.',
+    code:`<ul id="daftar"></ul>
+<script>
+  let buah = ["Apel", "Jeruk", "Mangga"];
+  {{1}} (let i = 0; i < buah.{{2}}; i++) {
+    document.getElementById("daftar").innerHTML += "<li>" + buah[{{3}}] + "</li>";
+  }
+<\/script>`,
+    jawab:[['for'],['length'],['i']] },
+  { judul:'Fungsi dan Event',
+    intro:'Buat fungsi sapa, lalu pasang ke tombol supaya jalan saat diklik. Coba klik tombolnya di hasil!',
+    code:`<button id="tombol">Klik aku</button>
+<p id="pesan"></p>
+<script>
+  {{1}} sapa() {
+    document.getElementById("pesan").innerText = "Halo, semangat belajar!";
+  }
+  document.getElementById("tombol").{{2}}("{{3}}", sapa);
+<\/script>`,
+    jawab:[['function'],['addEventListener'],['click']] }
+  ]
+},
+{
+  id:'php', nama:'PHP Dasar', tag:'<?php', warna:'#a78bfa', cs:true, hearts:5,
+  desc:'Variabel, perulangan, dan menerima data form.',
+  soal:[
+  { judul:'Echo dan Variabel',
+    intro:'Buka tag PHP, simpan nama di variabel, lalu cetak sapaan. Tanda untuk menyambung teks di PHP bukan plus.',
+    code:`<?{{1}}
+  $nama = "Siti";
+  {{2}} "Halo, " {{3}} $nama;
+?>`,
+    jawab:[['php'],['echo','print'],['.']],
+    output:'Halo, Siti', catatan:'Output yang dikirim PHP ke browser.' },
+  { judul:'Array dan Foreach',
+    intro:'Cetak semua hari dalam array satu per satu, setiap hari di baris baru.',
+    code:`<?php
+  $hari = ["Senin", "Selasa", "Rabu"];
+  {{1}} ($hari {{2}} $h) {
+    echo $h {{3}} "<br>";
+  }
+?>`,
+    jawab:[['foreach'],['as'],['.']],
+    output:'Senin<br>Selasa<br>Rabu<br>', catatan:'Setiap elemen array tercetak di baris baru.' },
+  { judul:'Menerima Data Form',
+    intro:'Ambil data nama dari form yang dikirim dengan method post. Kalau kosong tampilkan peringatan, kalau terisi sambut orangnya.',
+    code:`<?php
+  $nama = $_{{1}}["nama"];
+  if ({{2}}($nama)) {
+    echo "Nama tidak boleh kosong";
+  } {{3}} {
+    echo "Selamat datang, " . $nama;
+  }
+?>`,
+    jawab:[['POST'],['empty'],['else']],
+    output:'Selamat datang, Siti', catatan:'Contoh hasil jika form dikirim dengan nama = Siti.' }
+  ]
+},
+{
+  id:'crud', nama:'PHP CRUD', tag:'CRUD', warna:'#f472b6', cs:true, hearts:6,
+  desc:'Koneksi MySQL, tampil, tambah, edit, ubah, dan hapus data.',
+  soal:[
+  { judul:'Koneksi Database (koneksi.php)',
+    intro:'Hubungkan PHP ke MySQL. Kalau gagal, hentikan program dan tampilkan pesan error koneksi.',
+    code:`<?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "db_sekolah";
+
+$koneksi = {{1}}($host, $user, $pass, $db);
+
+if (!$koneksi) {
+  {{2}}("Koneksi gagal: " . mysqli_{{3}}());
+}
+echo "Koneksi berhasil";
+?>`,
+    jawab:[['mysqli_connect'],['die','exit'],['connect_error']],
+    output:'Koneksi berhasil', catatan:'Muncul kalau host, user, password, dan nama database benar.' },
+  { judul:'Read: Tampilkan Data (index.php)',
+    intro:'Ambil semua data siswa dari tabel, lalu tampilkan baris demi baris sampai habis.',
+    code:`<?php
+include "koneksi.php";
+$sql  = "SELECT * {{1}} siswa";
+$data = mysqli_{{2}}($koneksi, $sql);
+{{3}} ($row = mysqli_fetch_assoc($data)) {
+  echo $row["nis"] . " - " . $row["nama"] . "<br>";
+}
+?>`,
+    jawab:[['FROM','from'],['query'],['while']],
+    output:'1001 - Andi<br>1002 - Budi<br>1003 - Citra<br>', catatan:'Contoh hasil dari tabel siswa yang berisi 3 data.' },
+  { judul:'Create: Form Tambah Data',
+    intro:'Lengkapi form tambah siswa. Data dikirim secara tersembunyi (post), dan tombol dikenali PHP lewat namanya, simpan.',
+    code:`<form action="" {{1}}="post">
+  <input type="text" name="nama" placeholder="Nama siswa"><br>
+  <input type="text" name="kelas" placeholder="Kelas"><br>
+  <button type="submit" {{2}}="simpan">Simpan</button>
+</form>
+<p>Atribut yang mengenali tombol: name="{{3}}"</p>`,
+    jawab:[['method'],['name'],['simpan']] },
+  { judul:'Create: Proses Simpan (tambah.php)',
+    intro:'Kalau tombol simpan ditekan, masukkan data ke tabel siswa lalu pindah ke halaman index.',
+    code:`<?php
+include "koneksi.php";
+if (isset($_{{1}}["simpan"])) {
+  $nama  = $_POST["nama"];
+  $kelas = $_POST["kelas"];
+  $sql = "{{2}} INTO siswa (nama, kelas) VALUES ('$nama', '$kelas')";
+  mysqli_query($koneksi, $sql);
+  {{3}}("Location: index.php");
+}
+?>`,
+    jawab:[['POST'],['INSERT','insert'],['header']],
+    output:'Data tersimpan, lalu halaman dialihkan ke index.php', catatan:'Browser langsung pindah ke index.php setelah data masuk.' },
+  { judul:'Edit: Ambil Data Lama (edit.php)',
+    intro:'Ambil satu data berdasarkan id dari URL, lalu isikan ke form supaya bisa diubah.',
+    code:`<?php
+include "koneksi.php";
+$id   = $_GET["id"];
+$data = mysqli_query($koneksi, "SELECT * FROM siswa WHERE id='$id'");
+$row  = mysqli_{{1}}($data);
+?>
+<input type="text" name="nama" {{2}}="<?= $row['nama'] ?>">
+<input type="hidden" name="id" value="<?= $row['{{3}}'] ?>">`,
+    jawab:[['fetch_assoc'],['value'],['id']],
+    output:'<input type="text" value="Andi"> <small>(form sudah terisi data lama dari database)</small>', catatan:'Contoh untuk data dengan id=1 yaitu Andi.' },
+  { judul:'Update: Proses Ubah (ubah.php)',
+    intro:'Perbarui nama siswa pada data dengan id tertentu saja. Awas, tanpa syarat WHERE semua data ikut berubah!',
+    code:`<?php
+include "koneksi.php";
+if (isset($_POST["ubah"])) {
+  $id   = $_POST["id"];
+  $nama = $_POST["nama"];
+  $sql  = "{{1}} siswa SET nama='$nama' {{2}} id='$id'";
+  mysqli_{{3}}($koneksi, $sql);
+  header("Location: index.php");
+}
+?>`,
+    jawab:[['UPDATE','update'],['WHERE','where'],['query']],
+    output:'Data berhasil diubah, lalu halaman dialihkan ke index.php', catatan:'Hanya data dengan id yang cocok yang berubah.' },
+  { judul:'Delete: Hapus Data (hapus.php)',
+    intro:'Dipanggil lewat tautan hapus.php?id=3. Ambil id dari URL, hapus datanya, lalu kembali ke halaman utama.',
+    code:`<?php
+include "koneksi.php";
+$id  = $_{{1}}["id"];
+$sql = "{{2}} FROM siswa WHERE id='$id'";
+mysqli_query($koneksi, $sql);
+header("Location: {{3}}");
+?>`,
+    jawab:[['GET'],['DELETE','delete'],['index.php']],
+    output:'Data dihapus, lalu halaman dialihkan ke index.php', catatan:'Data dengan id yang dikirim lewat URL sudah hilang dari tabel.' }
+  ]
+}
+];
+// ==DATA END==
+
+/* =====================================================================
+   MESIN GAME
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KEY = 'kodelengkap.v1';
+
+function loadStore(){ try{ const r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){} return null; }
+let store = loadStore() || {name:'', levels:{}, board:{}, unlockAll:false};
+function saveStore(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+let run = null, timerId = null;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.hidden = (s.id !== id));
+  window.scrollTo(0,0);
+}
+const starStr = (n,max=3) => '★'.repeat(n) + '<span class="off">' + '★'.repeat(max-n) + '</span>';
+function totals(){
+  let score=0, stars=0, done=0;
+  LEVELS.forEach(L => { const r = store.levels[L.id]; if(r){ score += r.score; stars += r.stars; if(r.stars>0) done++; } });
+  return {score, stars, done};
+}
+function isUnlocked(i){ return store.unlockAll || i===0 || (store.levels[LEVELS[i-1].id] && store.levels[LEVELS[i-1].id].stars>0); }
+
+/* ---------- Layar mulai ---------- */
+$('#nameIn').value = store.name || '';
+function begin(){
+  const n = $('#nameIn').value.trim();
+  if(!n){ toast('Isi namamu dulu ya'); $('#nameIn').focus(); return; }
+  store.name = n; saveStore(); renderMap();
+}
+$('#startBtn').onclick = begin;
+$('#nameIn').addEventListener('keydown', e => { if(e.key==='Enter') begin(); });
+$('#renameBtn').onclick = () => { show('s-start'); $('#nameIn').focus(); $('#nameIn').select(); };
+
+/* ---------- Peta level ---------- */
+function renderMap(){
+  stopTimer(); run = null;
+  $('#avatar').textContent = store.name.charAt(0).toUpperCase();
+  $('#whoName').textContent = store.name;
+  const t = totals();
+  $('#whoSub').textContent = t.done + ' dari ' + LEVELS.length + ' level selesai';
+  $('#totalPill').textContent = t.score + ' poin';
+  $('#unlockAll').checked = !!store.unlockAll;
+  $('#levels').innerHTML = LEVELS.map((L,i) => {
+    const r = store.levels[L.id], open = isUnlocked(i);
+    return `<button class="lv" style="--c:${L.warna}" data-i="${i}" ${open?'':'disabled'}>
+      ${open?'':'<span class="lock">🔒</span>'}
+      <span class="tag">${esc(L.tag)}</span>
+      <h3>${i+1}. ${esc(L.nama)}</h3>
+      <p>${esc(L.desc)}</p>
+      <div class="meta"><span>${L.soal.length} soal</span><span class="stars">${starStr(r?r.stars:0)}</span></div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => startLevel(+b.dataset.i));
+  renderBoard();
+  show('s-map');
+}
+$('#unlockAll').onchange = e => { store.unlockAll = e.target.checked; saveStore(); renderMap(); };
+function renderBoard(){
+  const rows = Object.values(store.board).sort((a,b)=> b.score-a.score || b.stars-a.stars).slice(0,10);
+  const me = (store.name||'').toLowerCase();
+  $('#boardBody').innerHTML = rows.length ? rows.map((r,i) =>
+    `<tr class="${r.name.toLowerCase()===me?'me':''}"><td class="num">${i+1}</td><td>${esc(r.name)}</td><td class="stars" style="font-size:15px">${'★'.repeat(r.stars)}</td><td>${r.score}</td></tr>`
+  ).join('') : '<tr><td colspan="4" class="mut">Belum ada skor. Selesaikan satu level dulu!</td></tr>';
+}
+function updateBoard(){
+  const t = totals();
+  store.board[store.name.toLowerCase()] = {name:store.name, score:t.score, stars:t.stars, t:Date.now()};
+  saveStore();
+}
+
+/* ---------- Level & soal ---------- */
+function startLevel(li){
+  const L = LEVELS[li];
+  run = {li, si:0, hearts:L.hearts, score:0, over:false};
+  $('#gLevel').textContent = (li+1) + '. ' + L.nama;
+  renderSoal();
+  show('s-game');
+}
+function renderHUD(){
+  const L = LEVELS[run.li];
+  $('#hearts').innerHTML = '♥'.repeat(run.hearts) + '<span class="off">' + '♥'.repeat(L.hearts-run.hearts) + '</span>';
+  $('#gScore').textContent = run.score + ' poin';
+  $('#dots').innerHTML = L.soal.map((_,i)=> `<i class="${i<run.si?'done':(i===run.si?'cur':'')}"></i>`).join('');
+}
+function renderSoal(){
+  const L = LEVELS[run.li], S = L.soal[run.si];
+  run.solved = S.jawab.map(()=>false);
+  run.hintN  = S.jawab.map(()=>0);
+  run.wrong = 0; run.hints = 0; run.t0 = Date.now(); run.done = false;
+  $('#qno').textContent = 'Soal ' + (run.si+1) + ' dari ' + L.soal.length;
+  $('#qtitle').textContent = S.judul;
+  $('#qintro').textContent = S.intro;
+  $('#fb').className = 'fb'; $('#fb').innerHTML = '';
+  $('#nextBtn').hidden = true; $('#checkBtn').hidden = false; $('#hintBtn').hidden = false;
+  $('#checkBtn').disabled = false; $('#hintBtn').disabled = false;
+  // editor
+  const lines = S.code.split('\n');
+  $('#editor').innerHTML = lines.map((ln,k) => {
+    const parts = ln.split(/(\{\{\d+\}\})/);
+    const html = parts.map(p => {
+      const m = p.match(/^\{\{(\d+)\}\}$/);
+      if(m){
+        const i = +m[1]-1, w = Math.max(...S.jawab[i].map(a=>a.length)) + 1;
+        return `<input class="blank" data-i="${i}" style="width:${Math.max(w,3)}ch" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Kotak ${i+1}">`;
+      }
+      return esc(p).replace(/(\/\*[\s\S]*?\*\/)/g,'<span class="cm">$1</span>');
+    }).join('');
+    return `<div class="ln"><span class="no">${k+1}</span><span class="tx">${html}</span></div>`;
+  }).join('');
+  // preview terkunci
+  $('#pv').innerHTML = '<div class="lockmsg"><div><b>🔒</b>Selesaikan semua kotak kosong<br>untuk melihat hasil kodenya.</div></div>';
+  $('#pnote').textContent = 'Hasil kode muncul di sini.';
+  $('#urlbar').textContent = LEVELS[run.li].id==='html'||LEVELS[run.li].id==='css'||LEVELS[run.li].id==='js' ? 'localhost/index.html' : 'localhost/hasil.php';
+  renderHUD(); startTimer();
+  const first = $('#editor input.blank'); if(first) first.focus();
+}
+
+const norm = (s,cs) => { s = s.trim().replace(/\s+/g,' ').replace(/'/g,'"'); return cs ? s : s.toLowerCase(); };
+function inputAt(i){ return $('#editor input[data-i="'+i+'"]'); }
+
+function checkBlank(i, silent){
+  if(run.done || run.over || run.solved[i]) return null;
+  const L = LEVELS[run.li], S = L.soal[run.si], inp = inputAt(i);
+  const v = inp.value;
+  if(!v.trim()) return null;
+  const ok = S.jawab[i].some(a => norm(a,L.cs) === norm(v,L.cs));
+  if(ok){
+    run.solved[i] = true; run.score += 10;
+    inp.value = v.trim(); inp.readOnly = true; inp.className = 'blank ok';
+    inp.style.width = Math.max(inp.value.length+1, 3) + 'ch';
+    renderHUD();
+    if(run.solved.every(Boolean)) finishSoal();
+    else {
+      setFb('good','Tepat! +10 poin');
+      const nx = run.solved.findIndex(s=>!s); if(nx>=0 && !silent) inputAt(nx).focus();
+    }
+    return true;
+  }
+  run.wrong++; run.hearts--;
+  inp.className = 'blank bad'; void inp.offsetWidth; inp.select();
+  renderHUD();
+  setFb('err','Belum tepat. Nyawa −1', 'Baca lagi petunjuk soal, perhatikan huruf besar/kecil dan tanda baca.');
+  if(run.hearts <= 0) failLevel();
+  return false;
+}
+function setFb(cls, msg, sub){
+  const f = $('#fb'); f.className = 'fb ' + cls;
+  f.innerHTML = esc(msg) + (sub ? '<span class="bk">'+esc(sub)+'</span>' : '');
+}
+function checkAll(){
+  if(run.done || run.over) return;
+  let any = false;
+  const idx = run.solved.map((s,i)=>i).filter(i=>!run.solved[i]);
+  for(const i of idx){
+    if(run.over || run.done) break;
+    const v = inputAt(i).value.trim();
+    if(v){ any = true; checkBlank(i, true); }
+  }
+  if(!any) toast('Isi dulu kotaknya');
+}
+function giveHint(){
+  if(run.done || run.over) return;
+  const L = LEVELS[run.li], S = L.soal[run.si];
+  const i = run.solved.findIndex(s=>!s); if(i<0) return;
+  const ans = S.jawab[i][0];
+  run.hintN[i] = Math.min(run.hintN[i]+1, Math.max(ans.length-1,1));
+  run.hints++; run.score = Math.max(0, run.score-3); renderHUD();
+  const inp = inputAt(i); inp.classList.add('hint'); inp.focus();
+  setFb('tip', `Petunjuk kotak ${i+1}: diawali "${ans.slice(0,run.hintN[i])}" (${ans.length} karakter). −3 poin`);
+}
+$('#editor').addEventListener('keydown', e => {
+  if(e.target.matches('input.blank') && e.key==='Enter'){ e.preventDefault(); checkBlank(+e.target.dataset.i); }
+});
+$('#editor').addEventListener('input', e => { if(e.target.matches('input.blank')) e.target.classList.remove('bad'); });
+$('#checkBtn').onclick = checkAll;
+$('#hintBtn').onclick = giveHint;
+
+function buildDoc(S){
+  let body;
+  if(S.output !== undefined) body = S.output;
+  else {
+    let k = 0; body = S.code.replace(/\{\{\d+\}\}/g, () => S.jawab[k++][0]);
+    if(/<html/i.test(body)) return body;
+  }
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;padding:16px;color:#111}</style></head><body>' + body + '</body></html>';
+}
+function finishSoal(){
+  run.done = true; stopTimer();
+  const L = LEVELS[run.li], S = L.soal[run.si];
+  const sec = Math.round((Date.now()-run.t0)/1000);
+  const speed = Math.max(0, 20 - Math.floor(sec/5));
+  const clean = (run.wrong===0 && run.hints===0) ? 10 : 0;
+  run.score += speed + clean; renderHUD();
+  const bits = [];
+  if(speed) bits.push('kecepatan +' + speed);
+  if(clean) bits.push('tanpa salah +10');
+  setFb('good', 'Semua benar! Kodenya sekarang berjalan.', bits.length ? 'Bonus: ' + bits.join(', ') : 'Kerja bagus, coba lebih cepat dan tanpa petunjuk di soal berikutnya.');
+  // preview
+  const fr = document.createElement('iframe');
+  fr.setAttribute('sandbox','allow-scripts');
+  fr.title = 'Hasil kode';
+  fr.srcdoc = buildDoc(S);
+  $('#pv').innerHTML = ''; $('#pv').appendChild(fr);
+  $('#pnote').textContent = S.catatan || (L.id==='js' ? 'Coba berinteraksi dengan hasilnya.' : 'Beginilah tampilan kodemu di browser.');
+  $('#checkBtn').hidden = true; $('#hintBtn').hidden = true;
+  const last = run.si === L.soal.length-1;
+  $('#nextBtn').textContent = last ? 'Selesaikan level 🏁' : 'Lanjut ▶';
+  $('#nextBtn').hidden = false; $('#nextBtn').focus();
+}
+$('#nextBtn').onclick = () => {
+  const L = LEVELS[run.li];
+  run.si++;
+  if(run.si >= L.soal.length) finishLevel(); else renderSoal();
+};
+
+function failLevel(){
+  run.over = true; stopTimer();
+  $('#overlay').hidden = false; $('#ovRetry').focus();
+}
+$('#ovRetry').onclick = () => { $('#overlay').hidden = true; startLevel(run.li); };
+$('#ovMap').onclick = () => { $('#overlay').hidden = true; renderMap(); };
+$('#backBtn').onclick = () => { stopTimer(); renderMap(); };
+
+function finishLevel(){
+  const L = LEVELS[run.li];
+  const ratio = run.hearts / L.hearts;
+  const stars = ratio >= 0.8 ? 3 : (ratio >= 0.4 ? 2 : 1);
+  const prev = store.levels[L.id];
+  if(!prev || run.score > prev.score) store.levels[L.id] = {stars: Math.max(stars, prev?prev.stars:0), score: run.score};
+  else if(stars > prev.stars) store.levels[L.id] = {stars, score: prev.score};
+  saveStore(); updateBoard();
+  $('#endEmoji').textContent = stars===3 ? '🏆' : (stars===2 ? '🎉' : '👍');
+  $('#endTitle').textContent = L.nama + ' selesai!';
+  $('#endStars').innerHTML = starStr(stars);
+  $('#endScore').textContent = run.score;
+  $('#endHearts').textContent = run.hearts + '/' + L.hearts;
+  $('#endTotal').textContent = totals().score;
+  const hasNext = run.li < LEVELS.length-1;
+  $('#endNext').textContent = hasNext ? 'Level berikutnya ▶' : '🏅 Lihat Kartu Hasil';
+  show('s-end');
+}
+$('#endNext').onclick = () => { if(run.li < LEVELS.length-1) startLevel(run.li+1); else renderCard(); };
+$('#endRetry').onclick = () => startLevel(run.li);
+$('#endMap').onclick = renderMap;
+
+/* ---------- Timer ---------- */
+function startTimer(){
+  stopTimer();
+  const tick = () => {
+    const s = Math.floor((Date.now()-run.t0)/1000);
+    $('#gTimer').textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  };
+  tick(); timerId = setInterval(tick, 1000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+/* ---------- Kartu hasil ---------- */
+function summaryText(){
+  const t = totals();
+  const parts = LEVELS.map(L => { const r = store.levels[L.id]; return L.nama + ' ' + (r ? r.stars+'★/'+r.score : '-'); });
+  return 'Kode Lengkap! | ' + store.name + ' | Total ' + t.score + ' poin | ' + t.stars + '/' + (LEVELS.length*3) + ' bintang\n' + parts.join(' | ');
+}
+function renderCard(){
+  const t = totals();
+  $('#rcName').textContent = store.name;
+  $('#rcDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#rcStars').innerHTML = starStr(Math.min(3, Math.round(t.stars/LEVELS.length)));
+  $('#rcTotal').textContent = t.score + ' poin';
+  $('#rcRows').innerHTML = LEVELS.map(L => {
+    const r = store.levels[L.id];
+    return `<div class="row"><span>${esc(L.nama)}</span><span>${r ? '<span class="stars" style="font-size:15px">'+'★'.repeat(r.stars)+'</span> &nbsp; '+r.score+' poin' : '<span class="mut">belum dimainkan</span>'}</span></div>`;
+  }).join('');
+  $('#rcText').value = summaryText();
+  show('s-card');
+}
+$('#cardBtn').onclick = renderCard;
+$('#rcBack').onclick = renderMap;
+$('#rcCopy').onclick = () => {
+  const ta = $('#rcText'); ta.focus(); ta.select();
+  try{
+    navigator.clipboard.writeText(ta.value).then(()=>toast('Ringkasan disalin ✔'), ()=>toast('Teks sudah terpilih, tekan Ctrl+C'));
+  }catch(e){ toast('Teks sudah terpilih, tekan Ctrl+C'); }
+};
+
+/* ---------- Awal ---------- */
+if(store.name) renderMap(); else show('s-start');
+</script>
+</body>
+</html>
